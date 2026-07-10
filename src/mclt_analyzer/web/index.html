@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCO 分钟采集日志分析器</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div><p class="eyebrow">CCO OBSERVABILITY</p><h1>分钟采集日志分析器</h1><p class="sub">按任务和冻结周期收敛，异常优先，逐表下钻</p></div><label class="upload">选择日志文件<input id="file" type="file"></label></header>
+<main><div id="notice" class="notice">请选择 CCO 串口日志。文件仅在本机处理。</div><section id="dashboard" class="hidden">
+<div id="source" class="source"></div><div id="cards" class="cards"></div>
+
+<section class="panel"><div class="panel-head"><div><h2>任务</h2><p>选择任务后查看配置阶段和各采集周期</p></div><select id="taskFilter"></select></div><div id="taskBrief"></div></section>
+
+<section class="panel"><div class="panel-head"><div><h2>配置阶段</h2><p>区分未下发、下发无回复和STA明确失败</p></div><button id="toggleNormalConfig" class="ghost">查看成功表</button></div>
+<div id="configCards" class="metric-row"></div><div id="configGroups"></div></section>
+
+<section class="panel"><div class="panel-head"><div><h2>采集周期</h2><p>每个冻结时刻独立收敛；点击周期查看异常和逐表解析</p></div></div><div id="periods" class="periods"></div></section>
+
+<section class="panel issue-panel"><div class="panel-head"><div><h2>日志解析问题</h2><p>解析不确定性与业务失败分开；每条均保留原因和原始日志</p></div><span id="issueBadge" class="badge warn"></span></div><div id="issues"></div></section>
+</section></main><script src="app.js"></script></body></html>
